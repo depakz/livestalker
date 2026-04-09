@@ -5,7 +5,7 @@ const writeFile = util.promisify(fs.writeFile);
 const searchGoogle = require('./googleSearch');
 const searchBing = require('./bingSearch');
 const searchYahoo = require('./yahooSearch');
-const searchTerm = 'heber julio';
+const searchTerm = process.argv[2] || 'John Doe';
 
 (async () => {
   try {
@@ -59,6 +59,13 @@ const searchTerm = 'heber julio';
       console.log('------------------');
     }
     await writeFile('peopleInformation_yahoo.txt', JSON.stringify(yahooResults));
+
+    const finalResults = {
+      google: googleResults,
+      bing: bingResults,
+      yahoo: yahooResults,
+    };
+    console.log(JSON.stringify(finalResults));
   } catch (error) {
     console.error('wrong in :', error);
   }

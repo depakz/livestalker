@@ -70,3 +70,43 @@ If you encounter any issues while running the code, please ensure that:
 - The required dependencies (`fs`, `util`, `nodemon`) are installed.
 
 If you have any further questions or need assistance, please don't hesitate to ask.
+
+## FastAPI Backend (OSINT Dashboard API)
+
+This project now includes a Python API server that wraps the Node.js scraper.
+
+### Install backend dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+If your system blocks global pip installs, use a virtual environment:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+### Run the API
+
+```bash
+.venv/bin/python main.py
+```
+
+### Frontend
+
+- Dashboard UI: `GET /`
+
+### Backend Endpoints
+
+- `GET /api/search?name=TargetName` (primary)
+- `GET /search?name=TargetName` (legacy compatibility)
+- `GET /health`
+- `GET /api`
+
+### API docs
+
+When the server is running, open:
+
+- `http://localhost:8000/docs`
